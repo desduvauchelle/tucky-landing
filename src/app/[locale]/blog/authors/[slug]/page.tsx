@@ -2,12 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getBlogAuthor, getAuthorPosts } from '@growth-engine/sdk-server'
-import { BlogList } from '@growth-engine/sdk-client/components'
+import { BlogList } from '@/components/blog/BlogList'
 import { getDictionary } from '@/i18n'
 import { getDb, safeQuery } from '@/lib/db'
 import { localePrefix, localizedPath } from '@/lib/i18n-utils'
 import { buildPageMetadata, composeMetaDescription } from '@/lib/seo'
 import { buildUrl } from '@/lib/sitemap-shared'
+import { usableImageUrl } from '@/lib/cms-image'
+import { CmsImage } from '@/components/blog/CmsImage'
 import { CTA } from '@/components/landing/CTA'
 import { Eyebrow } from '@/components/landing/Eyebrow'
 import { ScrollReveal } from '@/components/landing/ScrollReveal'
@@ -50,6 +52,7 @@ export default async function AuthorDetailPage({
 	const author = await safeQuery(null, () => getBlogAuthor(getDb(), slug))
 	if (!author) notFound()
 
+	const avatar = usableImageUrl(author.avatarUrl)
 	const posts = await safeQuery([], () => getAuthorPosts(getDb(), slug, { locale, limit: 0 }))
 
 	const canonical = buildUrl(`/blog/authors/${slug}`, locale)
@@ -131,10 +134,12 @@ export default async function AuthorDetailPage({
 					</nav>
 
 					<ScrollReveal y={30}>
-						{author.avatarUrl ? (
-							<img
-								src={author.avatarUrl}
-								alt=""
+						{avatar ? (
+							<CmsImage
+								src={avatar}
+								alt={author.name}
+								width={128}
+								height={128}
 								className="mx-auto mb-5 h-32 w-32 rounded-full object-cover"
 							/>
 						) : (

@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import type { BlogAuthor } from '@growth-engine/sdk-client'
 import { localizedPath } from '@/lib/i18n-utils'
+import { usableImageUrl } from '@/lib/cms-image'
+import { CmsImage } from '@/components/blog/CmsImage'
 
 interface AuthorBylineProps {
 	author: BlogAuthor
@@ -8,16 +10,19 @@ interface AuthorBylineProps {
 }
 
 export function AuthorByline({ author, locale }: AuthorBylineProps) {
+	const avatar = usableImageUrl(author.avatarUrl)
 	return (
 		<Link
 			href={localizedPath(`/blog/authors/${author.slug}`, locale)}
 			className="inline-flex items-center gap-2 text-sm text-base-content/70 hover:text-primary transition-colors"
 			rel="author"
 		>
-			{author.avatarUrl ? (
-				<img
-					src={author.avatarUrl}
+			{avatar ? (
+				<CmsImage
+					src={avatar}
 					alt=""
+					width={32}
+					height={32}
 					className="w-8 h-8 rounded-full object-cover"
 				/>
 			) : (

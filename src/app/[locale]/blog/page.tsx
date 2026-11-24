@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getBlogPosts, getBlogAuthors, getBlogTopics } from '@growth-engine/sdk-server'
-import { BlogList, TopicChips } from '@growth-engine/sdk-client/components'
+import { TopicChips } from '@growth-engine/sdk-client/components'
+import { BlogList } from '@/components/blog/BlogList'
 import { getDictionary } from '@/i18n'
 import { getDb, safeQuery } from '@/lib/db'
 import { localePrefix } from '@/lib/i18n-utils'

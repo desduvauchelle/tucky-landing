@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useState } from 'react'
 
 const MEDIA = '/videos/tucky-inquiry'
@@ -32,9 +33,15 @@ export function InquiryVideo({ labels }: {
 						type="button"
 						onClick={() => setPlaying(true)}
 						aria-label={labels.title}
-						className="group relative block aspect-video min-h-[200px] w-full cursor-pointer bg-cover bg-center focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-primary"
-						style={{ backgroundImage: `url(${MEDIA}/poster.jpg)` }}
+						className="group relative block aspect-video min-h-[200px] w-full cursor-pointer overflow-hidden focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-primary"
 					>
+						<Image
+							src={`${MEDIA}/poster.jpg`}
+							alt=""
+							fill
+							sizes="(min-width: 980px) 980px, 100vw"
+							className="object-cover"
+						/>
 						<span className="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover:bg-black/20">
 							<span className="flex size-16 items-center justify-center rounded-full bg-white text-black shadow-lg transition-transform group-hover:scale-110">
 								<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" /></svg>

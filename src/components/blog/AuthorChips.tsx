@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import type { BlogAuthor } from '@growth-engine/sdk-client'
 import { localizedPath } from '@/lib/i18n-utils'
+import { usableImageUrl } from '@/lib/cms-image'
+import { CmsImage } from '@/components/blog/CmsImage'
 
 interface AuthorChipsProps {
 	authors: BlogAuthor[]
@@ -17,16 +19,20 @@ export function AuthorChips({ authors, locale, label }: AuthorChipsProps) {
 				{label}
 			</p>
 			<div className="flex flex-wrap gap-2">
-				{authors.map((author) => (
+				{authors.map((author) => {
+					const avatar = usableImageUrl(author.avatarUrl)
+					return (
 					<Link
 						key={author.id}
 						href={localizedPath(`/blog/authors/${author.slug}`, locale)}
 						className="badge badge-outline badge-lg gap-2 hover:badge-primary transition-colors"
 					>
-						{author.avatarUrl ? (
-							<img
-								src={author.avatarUrl}
+						{avatar ? (
+							<CmsImage
+								src={avatar}
 								alt=""
+								width={20}
+								height={20}
 								className="w-5 h-5 rounded-full object-cover"
 							/>
 						) : (
@@ -36,7 +42,8 @@ export function AuthorChips({ authors, locale, label }: AuthorChipsProps) {
 						)}
 						<span>{author.name}</span>
 					</Link>
-				))}
+					)
+				})}
 			</div>
 		</nav>
 	)

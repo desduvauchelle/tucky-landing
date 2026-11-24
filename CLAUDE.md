@@ -54,7 +54,7 @@ This is a Next.js 15 client site built on the Growth Engine platform. It connect
 | `src/app/[locale]/legal/page.tsx` | Terms of service |
 | `src/app/[locale]/cookies/page.tsx` | Cookie policy |
 | `src/components/landing/` | Hero, Features, CTA (with scroll reveal animations) |
-| `src/components/blog/` | RelatedPosts (local — replaces the SDK's), AllPostsIndex, AuthorByline, AuthorCard, AuthorChips. BlogList/BlogCard/BlogContent/BlogSearch come from the SDK |
+| `src/components/blog/` | Local ports of the SDK's `BlogList`, `BlogCard`, `RelatedArticles` (so every image goes through next/image), `CmsImage`, AllPostsIndex, AuthorByline, AuthorCard, AuthorChips. BlogContent/BlogSearch/TopicChips still come from the SDK |
 | `src/app/[locale]/blog/topic/[slug]/page.tsx` | Topic hub (pillar) page — every post sharing a keyword, 404 for a non-hub slug |
 | `src/lib/related-posts.ts` | The coverage cycle that keeps any post from becoming an orphan. Relevance ranking is the SDK's `getRelatedPosts` |
 | `src/lib/post-keywords.ts` | `parseKeywords()` — Brain stores `keywords` as a JSON string; SDK 0.1.100's JSON-LD calls `.join()` on it |
@@ -205,7 +205,7 @@ Run `pnpm pull-forms` to generate typed Zod schemas in `src/generated/forms.ts` 
 
 - `useContent('blog', { locale })` fetches all published posts for the current locale
 - `fetchBlog(slug, locale?)` fetches a single post — use inside `useEffect`, not at component top level
-- `BlogList` handles client-side search filtering + pagination (9 posts per page)
+- `BlogList` ([src/components/blog/BlogList.tsx](src/components/blog/BlogList.tsx), local port of the SDK's) handles client-side search filtering + pagination (9 posts per page)
 - `BlogContent` renders HTML via `dangerouslySetInnerHTML` with `prose prose-lg` classes
 - `RelatedPosts` — the LOCAL one ([src/components/blog/RelatedPosts.tsx](src/components/blog/RelatedPosts.tsx)), not the SDK's. See "Internal linking" below before switching back.
 - `AllPostsIndex` renders every post as a plain link under the `/blog` grid — the crawlable half of the index
@@ -218,7 +218,7 @@ Run `pnpm pull-forms` to generate typed Zod schemas in `src/generated/forms.ts` 
 
 The four moving parts, all required together:
 
-- **`<RelatedArticles>`** on `/blog/{slug}`, fed by `getRelatedPosts(db, post, { locale })`. Replaces the local `RelatedPosts` component (deleted): the SDK now ranks keyword/title overlap per post rather than slicing the same three posts, and — the reason not to re-rank here — it is the SAME ranking the seo-improvement loop re-runs, so the links it counts are the links really on the page.
+- **`<RelatedArticles>`** (local port of the SDK's, no `cta` slot) on `/blog/{slug}`, fed by `getRelatedPosts(db, post, { locale })`. Replaces the local `RelatedPosts` component (deleted): the SDK now ranks keyword/title overlap per post rather than slicing the same three posts, and — the reason not to re-rank here — it is the SAME ranking the seo-improvement loop re-runs, so the links it counts are the links really on the page.
 - **`<TopicChips>`** on `/blog/{slug}` ("Filed under") and on `/blog` ("Browse by topic"), from `getBlogTopicsForPost` / `getBlogTopics`.
 - **`/blog/topic/[slug]`** — the hub (pillar) pages. A hub appears automatically once two published posts share a keyword, lists all of them, and 404s for any slug that is not a hub. Listed in the sitemap by `buildTopicEntries` (shard `blogSitemapCount + 2`).
 - **`structuralLinks: true`** in [src/app/api/rs/[...route]/route.ts](src/app/api/rs/[...route]/route.ts). Brain gates orphan detection on this flag, NOT on the SDK version, because bumping the dependency ports none of the pages above. `/api/rs/sdk-status` reports it. **If you remove any of the three pieces above, set this back to `false` in the same commit** — a wrong yes hides every orphan on the blog.
@@ -232,6 +232,13 @@ Still true, and still worked around:
 If you replace any of these, re-check that every published post still has an inbound link from a server-rendered `<a>` — the unit tests cover the selection rules, not the wiring.
 
 **SDK 0.1.100 landmine — `post.keywords` is a STRING.** `getBlogPost()` returns the raw database row, and Brain stores `keywords` as a JSON-encoded array *string*. SDK 0.1.100 added `keywords` to the `BlogPosting` JSON-LD that `BlogContent` emits and calls `.join(', ')` on whatever it gets, so every post page threw during render and Next served its error shell: HTTP 200, `<meta name="robots" content="noindex">`, no article, no links. The post page normalises the field with `parseKeywords()` from [src/lib/post-keywords.ts](src/lib/post-keywords.ts) before handing the post to `BlogContent`. Keep that call. Anything else passing a raw post into an SDK component that reads `keywords` needs the same treatment.
+
+## Images (do not regress this)
+
+Every image goes through Next's optimizer; a raw `<img>` ships the CMS original (3.8MB PNGs are common). Locked by [src/lib/no-raw-images.unit.test.ts](src/lib/no-raw-images.unit.test.ts), which also bans the SDK's `BlogList`/`BlogCard`/`RelatedArticles`/`RelatedPosts` (they render raw `<img>`). The only exception is `opengraph-image.tsx` (Satori).
+
+- CMS URLs: guard with `usableImageUrl()` ([src/lib/cms-image.ts](src/lib/cms-image.ts)) — some posts store the literal text `null (no hero image)` in `heroImageUrl`, which next/image throws on — then render with `<CmsImage>`, which sets `unoptimized` for hosts outside `next.config.ts` `remotePatterns`. Normalise once and pass the cleaned value to metadata and JSON-LD too.
+- In-body article images: `optimizeContentImages(post.content)` ([src/lib/optimize-content-images.ts](src/lib/optimize-content-images.ts)) rewrites `<img>` and markdown images to `/_next/image` srcsets (`sizes` 768px). A body image narrower than 768px with no width attribute would be upscaled to the `sizes` width; every current image is 1920px+.
 
 ## Authors
 
@@ -324,7 +331,7 @@ The four required vars are server-only. Never prefix them with `NEXT_PUBLIC_`.
 
 **How the template keeps them aligned — never break these:**
 
-- **Links:** build every href with `localizedPath(path, locale)` ([src/lib/i18n-utils.ts](src/lib/i18n-utils.ts)). For SDK blog/form components (`BlogCard`, `BlogList`, `FormCard`), pass `localePrefix={localePrefix(locale)}`. The local `RelatedPosts` and `AllPostsIndex` derive it from `locale` themselves. Never hand-write `` `/${locale}/...` `` — a unit test ([src/lib/no-hardcoded-locale-links.unit.test.ts](src/lib/no-hardcoded-locale-links.unit.test.ts)) fails the build if you do.
+- **Links:** build every href with `localizedPath(path, locale)` ([src/lib/i18n-utils.ts](src/lib/i18n-utils.ts)). For the blog components (`BlogCard`, `BlogList`, `RelatedArticles`) and the SDK `FormCard`, pass `localePrefix={localePrefix(locale)}`. The local `RelatedPosts` and `AllPostsIndex` derive it from `locale` themselves. Never hand-write `` `/${locale}/...` `` — a unit test ([src/lib/no-hardcoded-locale-links.unit.test.ts](src/lib/no-hardcoded-locale-links.unit.test.ts)) fails the build if you do.
 - **Canonical + title:** every page's `generateMetadata` returns `buildPageMetadata({ path, locale, title, description })` ([src/lib/seo.ts](src/lib/seo.ts)). It emits a self-referencing canonical (`buildUrl(path, locale)`), unique branded title, hreflang `alternates.languages` (+ `x-default`) in multi-lang mode, and OpenGraph/Twitter tags. The path is the **locale-agnostic** path (`''`, `/blog`, `/blog/${slug}`).
 - **Sitemap:** generated from the same `buildUrl` in [src/lib/sitemap-shared.ts](src/lib/sitemap-shared.ts) — already bare for the default locale. Add any new static route to `STATIC_PAGES`.
 - **Redirect:** [src/proxy.ts](src/proxy.ts) 301-redirects any default-locale-prefixed URL (`/en/...` → `/...`, `/en` → `/`) so the prefixed form can't become an indexable duplicate. Secondary locales (`/fr/...`) are served as-is.

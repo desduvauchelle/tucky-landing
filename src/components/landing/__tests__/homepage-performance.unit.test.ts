@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createElement } from 'react'
-import { HomeBlogCard } from '@/components/blog/HomeBlogCard'
+import { BlogCard } from '@/components/blog/BlogCard'
 import config from '../../../../next.config'
 import { renderToStaticMarkup } from 'react-dom/server'
 import HomePage from '@/app/[locale]/page'
@@ -38,7 +38,7 @@ const card = {
 
 describe('homepage card compatibility', () => {
   it('preserves localized links, preview, date and cards without images', () => {
-    const html = renderToStaticMarkup(createElement(HomeBlogCard, { ...card, heroImageUrl: null }))
+    const html = renderToStaticMarkup(createElement(BlogCard, { ...card, heroImageUrl: null }))
     expect(html).toContain('href="/fr/blog/fixture"')
     expect(html).toContain('Fallback preview...')
     expect(html).toContain('dateTime="2026-09-29T00:00:00.000Z"')
@@ -46,7 +46,7 @@ describe('homepage card compatibility', () => {
   })
 
   it('keeps non-CMS image URLs usable and lazy without proxying them', () => {
-    const html = renderToStaticMarkup(createElement(HomeBlogCard, { ...card, heroImageUrl: 'https://example.com/editorial.jpg' }))
+    const html = renderToStaticMarkup(createElement(BlogCard, { ...card, heroImageUrl: 'https://example.com/editorial.jpg' }))
     expect(html).toContain('src="https://example.com/editorial.jpg"')
     expect(html).toContain('loading="lazy"')
     expect(html).not.toContain('/_next/image?')

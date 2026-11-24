@@ -9,7 +9,7 @@ import {
 	getBusinessConfig,
 	getRelatedPosts,
 } from '@growth-engine/sdk-server'
-import { BlogContent, RelatedArticles, TopicChips } from '@growth-engine/sdk-client/components'
+import { BlogContent, TopicChips } from '@growth-engine/sdk-client/components'
 import { getDictionary } from '@/i18n'
 import { getDb, safeQuery } from '@/lib/db'
 import { formatDate, localePrefix, localizedPath } from '@/lib/i18n-utils'
@@ -17,6 +17,10 @@ import { buildUrl } from '@/lib/sitemap-shared'
 import { buildPageMetadata } from '@/lib/seo'
 import { AuthorByline } from '@/components/blog/AuthorByline'
 import { BlogPostCTA } from '@/components/blog/BlogPostCTA'
+import { CmsImage } from '@/components/blog/CmsImage'
+import { RelatedArticles } from '@/components/blog/RelatedArticles'
+import { usableImageUrl } from '@/lib/cms-image'
+import { optimizeContentImages } from '@/lib/optimize-content-images'
 import { withCoveragePost } from '@/lib/related-posts'
 import { parseKeywords } from '@/lib/post-keywords'
 
@@ -35,7 +39,8 @@ export async function generateMetadata({
 		locale,
 		title: post.seoTitle ?? post.title,
 		description: post.seoDesc,
-		image: post.heroImageUrl,
+		// Some CMS posts store junk text here ("null (no hero image)"): usableImageUrl -> null -> default OG card.
+		image: usableImageUrl(post.heroImageUrl),
 		type: 'article',
 		brand: false,
 	})
@@ -67,6 +72,8 @@ export default async function BlogPostPage({
 	])
 
 	const date = formatDate(post.createdAt, locale)
+	// Normalised ONCE: the hero, and the post handed to BlogContent (JSON-LD image).
+	const heroImageUrl = usableImageUrl(post.heroImageUrl)
 
 	return (
 		<main className="container mx-auto px-4 py-12">
@@ -77,12 +84,15 @@ export default async function BlogPostPage({
 			</nav>
 
 			<article className="max-w-3xl mx-auto">
-				{post.heroImageUrl && (
-					<figure className="aspect-video overflow-hidden rounded-xl mb-8">
-						<img
-							src={post.heroImageUrl}
+				{heroImageUrl && (
+					<figure className="relative aspect-video overflow-hidden rounded-xl mb-8">
+						<CmsImage
+							src={heroImageUrl}
 							alt={post.title}
-							className="w-full h-full object-cover"
+							fill
+							preload
+							sizes="(min-width: 768px) 768px, 100vw"
+							className="object-cover"
 						/>
 					</figure>
 				)}
@@ -104,8 +114,8 @@ export default async function BlogPostPage({
 				 * `parseKeywords`.
 				 */}
 				<BlogContent
-					html={post.content}
-					post={{ ...post, keywords: parseKeywords(post.keywords) }}
+					html={optimizeContentImages(post.content)}
+					post={{ ...post, heroImageUrl, keywords: parseKeywords(post.keywords) }}
 					canonicalUrl={buildUrl(`/blog/${slug}`, locale)}
 					{...(author ? { author } : {})}
 					{...(business ? { business } : {})}
@@ -125,12 +135,12 @@ export default async function BlogPostPage({
 
 			<div className="max-w-5xl mx-auto">
 				{/*
-				 * No `cta` on purpose — the install CTA is `<BlogPostCTA>` above.
-				 * `getBookingCallToAction()` would resolve to
-				 * the retired `contact-form` (0 submissions in 44 sessions, and
-				 * `noindex` since), and Tucky is a free one-line install with
-				 * nothing to ask us for first — see "Adoption path" in CLAUDE.md.
-				 * Omitting the prop hides the slot; it does not render an empty one.
+				 * The local `RelatedArticles` has no booking-CTA slot on purpose: the
+				 * install CTA is `<BlogPostCTA>` above. `getBookingCallToAction()`
+				 * would resolve to the retired `contact-form` (0 submissions in 44
+				 * sessions, and `noindex` since), and Tucky is a free one-line
+				 * install with nothing to ask us for first — see "Adoption path"
+				 * in CLAUDE.md. Post order/selection is exactly what is passed in.
 				 */}
 				<RelatedArticles
 					posts={withCoveragePost(relatedPosts, allPosts, slug)}

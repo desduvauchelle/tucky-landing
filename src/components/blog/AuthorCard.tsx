@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import type { BlogAuthor } from '@growth-engine/sdk-client'
 import { localizedPath } from '@/lib/i18n-utils'
+import { usableImageUrl } from '@/lib/cms-image'
+import { CmsImage } from '@/components/blog/CmsImage'
 
 interface AuthorCardProps {
 	author: BlogAuthor
@@ -9,16 +11,19 @@ interface AuthorCardProps {
 }
 
 export function AuthorCard({ author, locale, viewPostsLabel }: AuthorCardProps) {
+	const avatar = usableImageUrl(author.avatarUrl)
 	return (
 		<Link
 			href={localizedPath(`/blog/authors/${author.slug}`, locale)}
 			className="card bg-base-100 shadow-sm border border-base-200 hover:shadow-md transition-shadow group"
 		>
 			<div className="card-body items-center text-center">
-				{author.avatarUrl ? (
-					<img
-						src={author.avatarUrl}
+				{avatar ? (
+					<CmsImage
+						src={avatar}
 						alt=""
+						width={96}
+						height={96}
 						className="w-24 h-24 rounded-full object-cover mb-2"
 					/>
 				) : (
