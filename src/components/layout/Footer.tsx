@@ -18,6 +18,10 @@ export function Footer({ dict, locale }: { dict: Dictionary; locale: string }) {
 							{'Tucky'}
 						</Link>
 						<p className="text-sm text-base-content/60">{dict['footer.tagline']}</p>
+						<a href="https://www.opensourcealternatives.to" target="_blank" rel="noopener" className="mt-3 inline-block">
+							{/* eslint-disable-next-line @next/next/no-img-element */}
+							<img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" height={40} className="h-10 w-auto" loading="lazy" />
+						</a>
 					</div>
 
 					<div>
