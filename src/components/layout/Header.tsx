@@ -46,7 +46,7 @@ export function Header({ dict, locale }: { dict: Dictionary; locale: string }) {
 		<header className="navbar sticky top-0 z-50 border-b border-base-content/10 bg-base-100/85 backdrop-blur-xl">
 			<div className="container mx-auto flex items-center justify-between px-4">
 				<Link href={localizedPath('/', locale)} className="flex items-center gap-2.5 text-[17px] font-bold tracking-[-0.02em]">
-					<Image src="/tucky.jpeg" alt="Tucky app icon" width={30} height={30} className="rounded-[7px]" />
+					<Image src="/tucky.jpeg" alt="" width={30} height={30} className="rounded-[7px]" />
 					{'Tucky'}
 				</Link>
 

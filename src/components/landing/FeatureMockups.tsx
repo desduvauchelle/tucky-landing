@@ -14,7 +14,7 @@ export function TranscriptionDemo({ dict }: { dict: Dictionary }) {
 				<div className="h-3 w-3 rounded-full bg-[#ff5f57]" aria-hidden="true" />
 				<div className="h-3 w-3 rounded-full bg-[#febc2e]" aria-hidden="true" />
 				<div className="h-3 w-3 rounded-full bg-[#28c840]" aria-hidden="true" />
-				<span className="ml-2 text-[13px] text-base-content/50">{dict['demo.transcription.app']}</span>
+				<span className="ml-2 text-[13px] text-base-content/70">{dict['demo.transcription.app']}</span>
 			</div>
 			<div className="min-h-[200px] p-6 text-[15px] leading-[1.75]">
 				{dict['demo.transcription.body']}
@@ -30,8 +30,8 @@ export function TranscriptionDemo({ dict }: { dict: Dictionary }) {
 						/>
 					))}
 				</div>
-				<span className="text-[13px] font-semibold text-success">{dict['demo.transcription.recording']}</span>
-				<span className="ml-auto rounded-[5px] border border-base-content/10 bg-base-100 px-2 py-0.5 font-mono text-[11px] text-base-content/50">
+				<span className="text-[13px] font-semibold text-[#15764c] dark:text-success">{dict['demo.transcription.recording']}</span>
+				<span className="ml-auto rounded-[5px] border border-base-content/10 bg-base-100 px-2 py-0.5 font-mono text-[11px] text-base-content/70">
 					⌃ Space
 				</span>
 			</div>
@@ -50,17 +50,17 @@ export function EchoDemo({ dict }: { dict: Dictionary }) {
 				<div className="h-3 w-3 rounded-full bg-[#ff5f57]" aria-hidden="true" />
 				<div className="h-3 w-3 rounded-full bg-[#febc2e]" aria-hidden="true" />
 				<div className="h-3 w-3 rounded-full bg-[#28c840]" aria-hidden="true" />
-				<span className="ml-2 text-[13px] text-base-content/50">{dict['demo.echo.title']}</span>
+				<span className="ml-2 text-[13px] text-base-content/70">{dict['demo.echo.title']}</span>
 			</div>
 			<div className="p-6">
-				<div className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.09em] text-base-content/50">
+				<div className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.09em] text-base-content/70">
 					{dict['demo.echo.said.label']}
 				</div>
 				<p className="mb-5 text-sm italic leading-[1.6] text-base-content/70">
 					<span className="font-bold not-italic text-success">{dict['demo.echo.said.trigger']}</span>
 					{dict['demo.echo.said.rest']}
 				</p>
-				<div className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.09em] text-base-content/50">
+				<div className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.09em] text-base-content/70">
 					{dict['demo.echo.got.label']}
 				</div>
 				<div className="text-sm leading-[1.7]">
@@ -101,7 +101,7 @@ export function MeetingDemo({ dict }: { dict: Dictionary }) {
 						key={c.label}
 						className={`flex items-start gap-2.5 text-[13px] ${c.current ? 'text-base-content' : 'text-base-content/70'}`}
 					>
-						<span className={c.done ? 'font-bold text-success' : 'text-base-content/50'}>{c.done ? '✓' : '○'}</span>
+						<span className={c.done ? 'font-bold text-success' : 'text-base-content/70'}>{c.done ? '✓' : '○'}</span>
 						<span>{c.label}</span>
 					</div>
 				))}
@@ -131,7 +131,7 @@ export function ScreenDemo({ dict }: { dict: Dictionary }) {
 					</span>
 					<div>
 						<p className="text-sm leading-normal">{card.text}</p>
-						<div className="mt-1 text-xs text-base-content/50">{card.time}</div>
+						<div className="mt-1 text-xs text-base-content/70">{card.time}</div>
 					</div>
 				</div>
 			))}
@@ -178,7 +178,7 @@ export function CaptureDemo({ dict }: { dict: Dictionary }) {
 					</span>
 					<div>
 						<p className="text-sm leading-normal">{card.text}</p>
-						<div className="mt-1 text-xs text-base-content/50">{card.time}</div>
+						<div className="mt-1 text-xs text-base-content/70">{card.time}</div>
 					</div>
 				</div>
 			))}
@@ -206,13 +206,13 @@ export function StatusDemo({ dict }: { dict: Dictionary }) {
 		>
 			<div className="mb-6 flex items-center justify-between">
 				<strong className="text-sm">{dict['demo.status.title']}</strong>
-				<span className="font-mono text-[11px] text-base-content/50">{dict['demo.status.period']}</span>
+				<span className="font-mono text-[11px] text-base-content/70">{dict['demo.status.period']}</span>
 			</div>
 			<div className="mb-6 grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-3">
 				{metrics.map((m) => (
 					<div key={m.label} className="rounded-[9px] border border-base-content/10 bg-base-200 p-3.5">
 						<strong className="mb-0.5 block text-[21px]">{m.value}</strong>
-						<span className="text-[11px] text-base-content/50">{m.label}</span>
+						<span className="text-[11px] text-base-content/70">{m.label}</span>
 					</div>
 				))}
 			</div>

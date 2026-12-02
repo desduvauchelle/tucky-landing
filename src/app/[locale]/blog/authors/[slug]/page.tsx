@@ -159,7 +159,7 @@ export default async function AuthorDetailPage({
 							</p>
 						)}
 
-						<div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] text-base-content/50">
+						<div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] text-base-content/70">
 							{posts.length > 0 && <span>{postCount}</span>}
 							{author.websiteUrl && (
 								<>
@@ -210,6 +210,7 @@ export default async function AuthorDetailPage({
 					) : (
 						<BlogList
 							posts={posts}
+							headingLevel="h3"
 							locale={locale}
 							localePrefix={localePrefix(locale)}
 							translations={{

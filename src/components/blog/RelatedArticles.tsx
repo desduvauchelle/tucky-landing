@@ -30,6 +30,7 @@ export function RelatedArticles({ posts, locale, localePrefix, heading }: Relate
 						locale={locale}
 						{...(localePrefix !== undefined ? { localePrefix } : {})}
 						sizes={sizes}
+						headingLevel="h3"
 					/>
 				))}
 			</div>

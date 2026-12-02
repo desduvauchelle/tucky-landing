@@ -45,7 +45,7 @@ export default async function DynamicFormPage({
 	if (!form) notFound()
 
 	return (
-		<main className="container mx-auto px-4 py-12">
+		<main className="sdk-form container mx-auto px-4 py-12">
 			<FormRenderer form={form} />
 		</main>
 	)

@@ -136,3 +136,16 @@ html {
 body {
 	@apply bg-base-100 text-base-content font-sans antialiased;
 }
+
+/* The SDK FormRenderer's labels (daisyUI .label, 60% opacity) and description
+   (text-base-content/60) fail 4.5:1 on base-100. Scoped to the form page. */
+.sdk-form .label {
+	color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+}
+.sdk-form p[class~='text-base-content/60'] {
+	color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+}
+/* SDK TopicChips heading ("Browse by topic" / "Filed under"): same 50% tint. */
+p[class~='uppercase'][class~='text-base-content/50'] {
+	color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+}

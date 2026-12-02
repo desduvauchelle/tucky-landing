@@ -14,7 +14,7 @@ export function InquiryVideo({ labels }: {
 		<div className="mx-auto mt-16 max-w-[980px]">
 			<div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
 				<p id="inquiry-video-title" className="font-semibold">{labels.title}</p>
-				<p className="text-sm text-base-content/65">{labels.language}</p>
+				<p className="text-sm text-base-content/70">{labels.language}</p>
 			</div>
 			<div className="overflow-hidden rounded-2xl border border-base-content/15 bg-black shadow-[0_24px_64px_rgba(18,59,45,0.16)]">
 				{playing ? (

@@ -30,7 +30,7 @@ export function BlogPostCTA({ dict, locale }: { dict: Dictionary; locale: string
 
 			<InstallBox dict={dict} location="blog_post" />
 
-			<p className="mt-4 text-[13px] text-base-content/50">
+			<p className="mt-4 text-[13px] text-base-content/70">
 				{dict['cta.meta.macos']} · {dict['cta.meta.chips']}
 			</p>
 

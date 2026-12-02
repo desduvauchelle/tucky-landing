@@ -17,7 +17,7 @@ export function CTA({ dict, mascot = false, heading }: { dict: Dictionary; masco
 					<InstallBox dict={dict} />
 
 
-					<div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[13px] text-base-content/50">
+					<div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[13px] text-base-content/70">
 						{meta.map((item, i) => (
 							<span key={item} className="flex items-center gap-5">
 								{i > 0 && <span aria-hidden="true">·</span>}

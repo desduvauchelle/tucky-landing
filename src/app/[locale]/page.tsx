@@ -89,6 +89,7 @@ export default async function HomePage({
 									createdAt={post.createdAt}
 									locale={locale}
 									localePrefix={localePrefix(locale)}
+									headingLevel="h3"
 								/>
 							))}
 						</div>

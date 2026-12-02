@@ -31,7 +31,7 @@ export function AllPostsIndex({ posts, locale, heading, description }: AllPostsI
 			<h2 id="all-posts-heading" className="text-2xl font-bold mb-1">
 				{heading}
 			</h2>
-			<p className="text-sm text-base-content/60 mb-6">{description}</p>
+			<p className="text-sm text-base-content/70 mb-6">{description}</p>
 
 			<ul className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
 				{posts.map((post) => (
@@ -45,7 +45,7 @@ export function AllPostsIndex({ posts, locale, heading, description }: AllPostsI
 							</span>
 							<time
 								dateTime={new Date(post.createdAt).toISOString()}
-								className="shrink-0 text-xs tabular-nums text-base-content/40"
+								className="shrink-0 text-xs tabular-nums text-base-content/70"
 							>
 								{formatDate(post.createdAt, locale)}
 							</time>

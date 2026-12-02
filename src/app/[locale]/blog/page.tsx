@@ -55,7 +55,7 @@ export default async function BlogPage({
 				)}
 			/>
 			<h1 className="text-4xl font-bold text-center mb-2">{dict['blog.heading']}</h1>
-			<p className="text-center text-base-content/60 mb-10">
+			<p className="text-center text-base-content/70 mb-10">
 				{dict['blog.subtitle']}
 			</p>
 

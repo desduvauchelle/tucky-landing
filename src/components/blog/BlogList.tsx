@@ -23,7 +23,8 @@ export function BlogList({
 	page,
 	paginationBasePath,
 	postsPerPage,
-}: BlogListProps) {
+	headingLevel,
+}: BlogListProps & { headingLevel?: 'h2' | 'h3' }) {
 	const perPage = postsPerPage ?? BLOG_POSTS_PER_PAGE
 	const [search, setSearch] = useState('')
 	const [clientPage, setClientPage] = useState(1)
@@ -62,7 +63,7 @@ export function BlogList({
 			/>
 
 			{paginated.length === 0 ? (
-				<div className="text-center py-16 text-base-content/50">
+				<div className="text-center py-16 text-base-content/70">
 					<p className="text-lg">{translations.noPostsMessage}</p>
 					{search && (
 						<button onClick={() => setSearch('')} className="btn btn-ghost btn-sm mt-2">
@@ -86,6 +87,7 @@ export function BlogList({
 								author={cardAuthor}
 								eager={currentPage === 1 && index < EAGER_CARDS}
 								sizes={CARD_SIZES}
+								{...(headingLevel ? { headingLevel } : {})}
 							/>
 						)
 					})}

@@ -17,7 +17,7 @@ export function InstallBox({ dict, location = 'cta_section' }: { dict: Dictionar
 				{dict['nav.download']} <span aria-hidden="true">↓</span>
 			</a>
 			<p className="text-sm text-base-content/70">{dict['cta.instructions']}</p>
-			<p className="text-xs text-base-content/60">{dict['cta.security']}</p>
+			<p className="text-xs text-base-content/70">{dict['cta.security']}</p>
 		</div>
 	)
 }

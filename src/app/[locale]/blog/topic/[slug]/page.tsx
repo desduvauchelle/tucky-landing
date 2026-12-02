@@ -93,7 +93,7 @@ export default async function BlogTopicPage({
 			</nav>
 
 			<h1 className="text-4xl font-bold text-center mb-2">{heading}</h1>
-			<p className="text-center text-base-content/60 mb-10">{subtitle}</p>
+			<p className="text-center text-base-content/70 mb-10">{subtitle}</p>
 
 			<TopicChips
 				topics={topics}

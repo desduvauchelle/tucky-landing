@@ -21,7 +21,7 @@ vi.mock('@growth-engine/sdk-server', () => ({
 describe('homepage image delivery', () => {
   it('keeps below-fold CMS images out of the eager full-size download path', async () => {
     const html = renderToStaticMarkup(await HomePage({ params: Promise.resolve({ locale: 'en' }) }))
-    const articleImage = html.match(/<img\b[^>]*alt="Fixture article"[^>]*>/)?.[0]
+    const articleImage = html.match(/<img\b[^>]*hero\.png[^>]*>/)?.[0]
     expect(articleImage).toBeDefined()
     expect(articleImage).toContain('loading="lazy"')
     expect(articleImage).toContain('/_next/image?')

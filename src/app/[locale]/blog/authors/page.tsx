@@ -52,7 +52,7 @@ export default async function AuthorsPage({
 			<h1 className="text-4xl font-bold text-center mb-2">
 				{dict['authors.heading']}
 			</h1>
-			<p className="text-center text-base-content/60 mb-10">
+			<p className="text-center text-base-content/70 mb-10">
 				{dict['authors.subtitle']}
 			</p>
 

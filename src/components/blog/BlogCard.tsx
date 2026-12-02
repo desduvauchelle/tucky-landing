@@ -23,6 +23,8 @@ export interface BlogCardProps {
 	eager?: boolean
 	/** `sizes` for the hero thumbnail. */
 	sizes?: string
+	/** Heading element for the title: `h3` when the card sits under an `h2`. */
+	headingLevel?: 'h2' | 'h3'
 }
 
 // Same presentation as the SDK's BlogCard, but rendered on the server and with
@@ -39,7 +41,9 @@ export function BlogCard({
 	author,
 	eager = false,
 	sizes = '(min-width: 768px) 33vw, 100vw',
+	headingLevel = 'h2',
 }: BlogCardProps) {
+	const Heading = headingLevel
 	const date = new Date(createdAt)
 	const preview = seoDesc ?? content.replace(/<[^>]*>/g, '').slice(0, 160) + '...'
 	const prefix = localePrefix ?? getLocalePrefix(locale)
@@ -53,7 +57,7 @@ export function BlogCard({
 					<figure className="relative aspect-video overflow-hidden">
 						<CmsImage
 							src={hero}
-							alt={title}
+							alt=""
 							fill
 							loading={eager ? 'eager' : 'lazy'}
 							sizes={sizes}
@@ -62,11 +66,11 @@ export function BlogCard({
 					</figure>
 				)}
 				<div className="card-body">
-					<time className="text-xs text-base-content/50" dateTime={date.toISOString()}>
+					<time className="text-xs text-base-content/70" dateTime={date.toISOString()}>
 						{date.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })}
 					</time>
 					{author && (
-						<div className="flex items-center gap-1.5 text-xs text-base-content/60">
+						<div className="flex items-center gap-1.5 text-xs text-base-content/70">
 							{avatar ? (
 								<CmsImage
 									src={avatar}
@@ -83,7 +87,7 @@ export function BlogCard({
 							<span>{author.name}</span>
 						</div>
 					)}
-					<h2 className="card-title text-lg group-hover:text-primary transition-colors">{title}</h2>
+					<Heading className="card-title text-lg group-hover:text-primary transition-colors">{title}</Heading>
 					<p className="text-sm text-base-content/70 line-clamp-3">{preview}</p>
 				</div>
 			</Link>
