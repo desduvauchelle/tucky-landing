@@ -1,4 +1,5 @@
 import type { Dictionary, DictionaryKey } from './dictionaries/en'
+import { copyOverrides } from './overrides'
 
 export type { Dictionary, DictionaryKey }
 
@@ -29,6 +30,7 @@ export async function getDictionary(locale: string): Promise<Dictionary> {
 	if (cached) return cached
 
 	let dict: Dictionary
+	let resolved = loaders[locale] ? locale : 'en'
 
 	try {
 		const load = loaders[locale] ?? loaders.en
@@ -36,7 +38,11 @@ export async function getDictionary(locale: string): Promise<Dictionary> {
 	} catch {
 		const mod = await import('./dictionaries/en')
 		dict = mod.default
+		resolved = 'en'
 	}
+
+	const overrides = copyOverrides[resolved]
+	if (overrides) dict = { ...dict, ...overrides }
 
 	cache.set(locale, dict)
 	return dict
