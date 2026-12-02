@@ -4,12 +4,12 @@
 
 Tucky lets you press a hotkey and talk instead of typing, in any app: ChatGPT, Claude, Cursor, Slack, Gmail, VS Code and more. Local AI cleans up filler words and false starts, so a rambling thought lands as readable text at your cursor. It also records Zoom, Google Meet and Teams calls without a bot joining, and turns them into transcripts, summaries, decisions and follow-ups, all stored on your own Mac.
 
-It was built by someone who got tired of typing long prompts to AI with two fingers and a lot of backspace. It is free and open source (MIT).
+It exists because typing long prompts to AI, one backspace at a time, turned out to be the slowest part of working with AI. It is free and open source (MIT).
 
 ## Key facts
 
 - Price: free. No paid tier, no subscription, no account.
-- Platform: macOS (Apple Silicon and Intel), macOS 14 or later.
+- Platform: macOS 14 or later.
 - Privacy: audio, transcripts and notes stay on the Mac. Nothing is uploaded to a cloud service.
 - Install: download the DMG, drag Tucky to Applications.
 - Main uses: dictating AI prompts and messages, bot-free meeting notes, narrated screen recordings, a searchable local record of your work.
