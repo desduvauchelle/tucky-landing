@@ -30,3 +30,4 @@ It exists because typing long prompts to AI, one backspace at a time, turned out
 - [Use cases](https://tucky.ai-juicing.com/use-cases): founders, consultants, sales teams, students
 - [Blog](https://tucky.ai-juicing.com/blog): guides on voice-first work and private AI on the Mac
 - [Source code](https://github.com/desduvauchelle/tucky): MIT licence
+
