@@ -1,6 +1,6 @@
 # Tucky
 
-> Tucky is a free Mac app for voice dictation, meeting notes and screen recording. Everything runs locally on your Mac: no account, no uploads, no subscription.
+> Tucky is a free Mac app for voice dictation, meeting notes and screen recording. Everything runs locally on your Mac: no account, no uploads, no subscription. It is a free, private alternative to Wispr Flow, Superwhisper and Granola.
 
 Tucky lets you press a hotkey and talk instead of typing, in any app: ChatGPT, Claude, Cursor, Slack, Gmail, VS Code and more. Local AI cleans up filler words and false starts, so a rambling thought lands as readable text at your cursor. It also records Zoom, Google Meet and Teams calls without a bot joining, and turns them into transcripts, summaries, decisions and follow-ups, all stored on your own Mac.
 
@@ -13,7 +13,14 @@ It exists because typing long prompts to AI, one backspace at a time, turned out
 - Privacy: audio, transcripts and notes stay on the Mac. Nothing is uploaded to a cloud service.
 - Install: download the DMG, drag Tucky to Applications.
 - Main uses: dictating AI prompts and messages, bot-free meeting notes, narrated screen recordings, a searchable local record of your work.
-- Alternative to: cloud dictation and meeting-notes tools, for people who want the same convenience without sending their voice or meetings to a server.
+- Alternative to: Wispr Flow and Superwhisper (voice dictation) and Granola (meeting notes), for people who want the same convenience for free, without an account, with everything kept on their Mac.
+
+## Comparisons
+
+- [Tucky vs Wispr Flow](https://tucky.ai-juicing.com/compare/wispr-flow): free local dictation alternative
+- [Tucky vs Superwhisper](https://tucky.ai-juicing.com/compare/superwhisper): free local dictation alternative
+- [Tucky vs Granola](https://tucky.ai-juicing.com/compare/granola): free local meeting-notes alternative
+- [All comparisons](https://tucky.ai-juicing.com/compare)
 
 ## Links
 
@@ -21,6 +28,5 @@ It exists because typing long prompts to AI, one backspace at a time, turned out
 - [Download for Mac](https://tucky.ai-juicing.com/download/mac): free DMG
 - [Features](https://tucky.ai-juicing.com/features): dictation, meetings, screen recording, search
 - [Use cases](https://tucky.ai-juicing.com/use-cases): founders, consultants, sales teams, students
-- [Compare](https://tucky.ai-juicing.com/compare): how Tucky differs from other dictation and note apps
 - [Blog](https://tucky.ai-juicing.com/blog): guides on voice-first work and private AI on the Mac
 - [Source code](https://github.com/desduvauchelle/tucky): MIT licence
