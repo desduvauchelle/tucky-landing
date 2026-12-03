@@ -55,8 +55,8 @@ export function Header({ dict, locale }: { dict: Dictionary; locale: string }) {
 					<Link href={localizedPath('/', locale)} className="text-base-content/70 transition-colors hover:text-primary">
 						{dict['nav.home']}
 					</Link>
-					{NAV_GROUPS.map((group) => (
-						<NavDropdown key={group.hubPath} group={group} dict={dict} locale={locale} />
+					{NAV_GROUPS.map((group, i) => (
+						<NavDropdown key={group.hubPath} group={mobileGroups[i]} />
 					))}
 					<Link href={localizedPath('/blog', locale)} className="text-base-content/70 transition-colors hover:text-primary">
 						{dict['nav.blog']}

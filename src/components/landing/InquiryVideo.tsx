@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const MEDIA = '/videos/tucky-inquiry'
 
@@ -9,6 +9,12 @@ export function InquiryVideo({ labels }: {
 	labels: { title: string; language: string; download: string }
 }) {
 	const [playing, setPlaying] = useState(false)
+	const iframeRef = useRef<HTMLIFrameElement>(null)
+
+	// The play button unmounts when the iframe mounts; hand focus to the player so it is not dropped to <body>.
+	useEffect(() => {
+		if (playing) iframeRef.current?.focus()
+	}, [playing])
 
 	return (
 		<div className="mx-auto mt-16 max-w-[980px]">
@@ -16,9 +22,10 @@ export function InquiryVideo({ labels }: {
 				<p id="inquiry-video-title" className="font-semibold">{labels.title}</p>
 				<p className="text-sm text-base-content/70">{labels.language}</p>
 			</div>
-			<div className="overflow-hidden rounded-2xl border border-base-content/15 bg-black shadow-[0_24px_64px_rgba(18,59,45,0.16)]">
+			<div className="overflow-hidden rounded-2xl border border-base-content/15 bg-black shadow-[0_24px_64px_rgba(18,59,45,0.16)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary">
 				{playing ? (
 					<iframe
+						ref={iframeRef}
 						src="https://www.youtube-nocookie.com/embed/h4L-NuEiydU?autoplay=1&playsinline=1&rel=0&iv_load_policy=3"
 						title={labels.title}
 						width={1920}
