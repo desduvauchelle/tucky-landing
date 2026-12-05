@@ -18,6 +18,14 @@ const PERMANENT_REDIRECTS: Record<string, string> = {
 	// Deleted blog post flagged in the SEO audit — send its residual link equity
 	// (and any lingering bookmarks) to the blog index.
 	'/blog/scale-service-business-without-hiring': '/blog',
+	// Old-brand slugs renamed or merged into their Tucky-named posts (Dec 2026).
+	'/blog/granola-vs-echoscribe': '/blog/granola-vs-tucky',
+	'/blog/granola-vs-echoscribe-ai-meeting-assistant': '/blog/granola-vs-tucky',
+	'/blog/echoscribe-free-alternative-to-granola': '/blog/free-granola-alternative',
+	'/blog/echoscribe-granola-alternative-privacy': '/blog/free-granola-alternative',
+	'/blog/wispr-flow-vs-echo-scribe-cloud-dictation-private-voice': '/blog/wispr-flow-vs-tucky',
+	'/blog/wispr-flow-vs-echo-scribe': '/blog/wispr-flow-vs-tucky',
+	'/blog/what-is-echo-scribe-ai-voice-recorder': '/blog/what-is-tucky',
 }
 
 function getLocaleFromHeaders(request: NextRequest): string {
