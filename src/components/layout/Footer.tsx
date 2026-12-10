@@ -19,8 +19,8 @@ export function Footer({ dict, locale }: { dict: Dictionary; locale: string }) {
 						</Link>
 						<p className="text-sm text-base-content/70">{dict['footer.tagline']}</p>
 						<a href="https://www.opensourcealternatives.to" target="_blank" rel="noopener" className="mt-3 inline-block">
-							{/* eslint-disable-next-line @next/next/no-img-element */}
-							<img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" height={40} className="h-10 w-auto" loading="lazy" />
+							{/* Remote SVG badge (intrinsic 378x28) on a host outside images.remotePatterns: unoptimized, CSS sets the 40px height */}
+							<Image src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width={378} height={28} unoptimized className="h-10 w-auto" />
 						</a>
 					</div>
 
